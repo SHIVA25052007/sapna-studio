@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sapna Studio — Private, offline-first dream journal</title>
+  <meta name="description" content="Sapna Studio turns your dreams into a three-act story, a shareable poster and pattern insights — privately, offline-first, right in your browser.">
+  <meta name="theme-color" content="#0B1026">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="site-header wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" focusable="false">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9C8FFF"/><stop offset="1" stop-color="#2A2270"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="22" fill="url(#brand-grad)"/>
+          <path d="M28.5 10.5a14 14 0 1 0 8 20.5 11 11 0 1 1-8-20.5z" fill="#F2B866"/>
+          <circle cx="34" cy="15.5" r="2" fill="#5ED3C8"/>
+          <circle cx="39" cy="23" r="1.3" fill="#FFF6DF"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Sapna Studio</span>
+        <span class="brand-tag">Private dream journal</span>
+      </span>
+    </div>
+    <div class="header-actions">
+      <span id="ai-status" class="ai-pill" data-mode="local">Local engine</span>
+      <button type="button" id="open-settings" class="btn ghost small" aria-haspopup="dialog" aria-label="AI settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>AI settings</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Sapna Studio views">
+    <div class="tablist wrap" role="tablist" aria-label="Sapna Studio views">
+      <button type="button" class="tab" role="tab" id="tab-capture" aria-controls="view-capture" aria-selected="true" tabindex="0">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+        <span>Capture</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-journal" aria-controls="view-journal" aria-selected="false" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 7h6"/></svg>
+        <span>Journal</span>
+        <span class="pill" id="journal-count" aria-hidden="true">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-insights" aria-controls="view-insights" aria-selected="false" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+        <span>Insights</span>
+        <span class="pill" id="insights-pill" aria-hidden="true">3 to unlock</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <!-- ============================== CAPTURE ============================== -->
+    <section id="view-capture" class="view" role="tabpanel" aria-labelledby="tab-capture" tabindex="0">
+      <div class="hero">
+        <p class="eyebrow">Catch it before it fades</p>
+        <h1>What did you <span class="grad-text">dream</span>?</h1>
+        <p class="lede">Write it or speak it as you remember it. Sapna Studio weaves it into a three-act story, a poster you can keep, and patterns across your dreams — all on this device.</p>
+      </div>
+
+      <form id="dream-form" class="card capture-card" novalidate>
+        <div class="field-head">
+          <label for="dream-text" class="field-label">Your dream</label>
+          <span id="char-count" class="char-count" aria-live="off">0 / 4000</span>
+        </div>
+        <p id="dream-help" class="hint">Fragments are fine — one sentence is enough to begin. Nothing here leaves your device.</p>
+        <textarea id="dream-text" name="dream" rows="7" maxlength="4000" placeholder="I was standing at the edge of a river…" aria-describedby="dream-help char-count" required spellcheck="true" autocomplete="off"></textarea>
+
+        <div class="capture-tools">
+          <div class="inline-field" id="voice-lang-field">
+            <label for="voice-lang">Voice language</label>
+            <select id="voice-lang" name="voice-lang">
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+          <button type="button" id="mic-btn" class="btn mic" hidden aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+            <span id="mic-label">Speak</span>
+          </button>
+        </div>
+        <p id="mic-status" class="hint mic-status" role="status" aria-live="polite"></p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="weave-btn" class="btn primary big">
+            <span id="weave-label">Weave my dream</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="example-btn" class="btn secondary">Try an example dream</button>
+        </div>
+        <p class="form-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Offline-first · No account · Saved only in this browser</span>
+        </p>
+      </form>
+
+      <section id="result" class="result" aria-labelledby="result-title" aria-live="polite" hidden>
+        <div class="result-head">
+          <p class="eyebrow">Your dream story</p>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="result-note" class="notice" role="status" hidden></p>
+          <ul id="result-chips" class="chips" aria-label="Dream analysis"></ul>
+        </div>
+        <div class="result-grid">
+          <article class="card story-card" aria-label="Three-act dream story">
+            <ol id="story-acts" class="acts"></ol>
+          </article>
+          <aside class="card poster-card" aria-label="Dream poster">
+            <div class="poster-frame">
+              <canvas id="poster-canvas" width="1080" height="1350" role="img" aria-label="Dream poster preview"></canvas>
+            </div>
+            <div class="poster-actions">
+              <button type="button" id="download-poster" class="btn primary">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span>Download PNG</span>
+              </button>
+              <button type="button" id="share-poster" class="btn secondary" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>
+                <span>Share</span>
+              </button>
+            </div>
+            <p class="hint poster-hint">1080 × 1350 · Made on your device</p>
+          </aside>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="save-entry" class="btn primary big">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+            <span id="save-label">Save to journal</span>
+          </button>
+          <button type="button" id="start-over" class="btn ghost">Weave another</button>
+        </div>
+        <p id="save-status" class="hint save-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- ============================== JOURNAL ============================== -->
+    <section id="view-journal" class="view" role="tabpanel" aria-labelledby="tab-journal" tabindex="0" hidden>
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Your journal</p>
+          <h2>Saved dreams</h2>
+          <p class="lede">Everything stays in this browser. Export a backup any time — it never includes your AI settings.</p>
+        </div>
+        <div class="journal-tools">
+          <button type="button" id="export-btn" class="btn secondary small">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span>Export JSON</span>
+          </button>
+          <button type="button" id="import-btn" class="btn secondary small">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/></svg>
+            <span>Import JSON</span>
+          </button>
+          <input id="import-input" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <p id="journal-status" class="hint" role="status" aria-live="polite"></p>
+
+      <div id="journal-empty" class="card empty-state">
+        <svg class="icon big-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <div>
+          <h3>No dreams saved yet</h3>
+          <p class="hint">Weave a dream and press “Save to journal” — it will appear here, ready to revisit.</p>
+          <button type="button" class="btn primary small" id="journal-empty-go">Capture your first dream</button>
+        </div>
+      </div>
+
+      <ul id="journal-list" class="journal-list" aria-label="Saved dreams"></ul>
+
+      <div id="danger-zone" class="card danger-zone" hidden>
+        <div>
+          <h3>Your data, your call</h3>
+          <p class="hint">Delete every dream and setting stored in this browser. Export a backup first if you want to keep them.</p>
+        </div>
+        <button type="button" id="delete-all-btn" class="btn danger">Delete all data</button>
+      </div>
+    </section>
+
+    <!-- ============================== INSIGHTS ============================== -->
+    <section id="view-insights" class="view" role="tabpanel" aria-labelledby="tab-insights" tabindex="0" hidden>
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Patterns</p>
+          <h2>Insights across your dreams</h2>
+          <p class="lede">Gentle reflections, not diagnoses. Patterns unlock once you have saved three dreams.</p>
+        </div>
+      </div>
+
+      <div id="insights-locked" class="card locked-state">
+        <svg class="icon big-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <h3 id="locked-title">Insights unlock after 3 dreams</h3>
+        <p id="locked-copy" class="hint">You have saved 0 of 3 dreams. Keep going — patterns need a little room to appear.</p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-labelledby="locked-title" id="unlock-progress">
+          <span id="unlock-bar"></span>
+        </div>
+        <p class="hint" id="locked-hint">Each dream you save brings the patterns into focus.</p>
+        <button type="button" class="btn primary" id="locked-go">Capture a dream</button>
+      </div>
+
+      <div id="insights-content" hidden>
+        <div class="insight-grid">
+          <article class="card mood-summary" aria-labelledby="mood-summary-title">
+            <h3 id="mood-summary-title">Average mood</h3>
+            <p class="mood-big"><span id="insight-mood-label">Mixed</span> <span id="insight-mood-score" class="mood-score">0.00</span></p>
+            <p id="insight-mood-trend" class="hint"></p>
+          </article>
+          <article class="card insight-sentences" aria-labelledby="sentences-title">
+            <h3 id="sentences-title">What stands out</h3>
+            <ul id="insight-sentences" class="insight-list"></ul>
+          </article>
+        </div>
+
+        <article class="card chart-card" aria-labelledby="chart-title">
+          <h3 id="chart-title">Mood over time</h3>
+          <p class="hint">Each dot is one saved dream, from −1 (heavy) to +1 (radiant).</p>
+          <div id="mood-chart" class="chart-wrap"></div>
+        </article>
+
+        <div class="pattern-columns">
+          <section class="card pattern-card" aria-labelledby="pattern-themes-title">
+            <h3 id="pattern-themes-title">Top themes</h3>
+            <ul id="pattern-themes" class="bar-list"></ul>
+          </section>
+          <section class="card pattern-card" aria-labelledby="pattern-people-title">
+            <h3 id="pattern-people-title">People</h3>
+            <ul id="pattern-people" class="bar-list"></ul>
+          </section>
+          <section class="card pattern-card" aria-labelledby="pattern-places-title">
+            <h3 id="pattern-places-title">Places</h3>
+            <ul id="pattern-places" class="bar-list"></ul>
+          </section>
+          <section class="card pattern-card" aria-labelledby="pattern-emotions-title">
+            <h3 id="pattern-emotions-title">Emotions</h3>
+            <ul id="pattern-emotions" class="bar-list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="disclaimer"><strong>A gentle note:</strong> Not a medical or diagnostic tool. If a dream is distressing, talk to someone you trust.</p>
+    <p class="footer-meta">Private by design: no accounts, no analytics, no network calls unless you switch on AI mode. <span>Built for Hackathon 2026 by Intern &amp; Hackathon (AI + Web).</span></p>
+  </footer>
+
+  <!-- ============================== AI SETTINGS DIALOG ============================== -->
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <form id="settings-form" class="dialog-body" novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Optional</p>
+          <h2 id="settings-title">AI story mode</h2>
+        </div>
+        <button type="button" class="icon-btn" id="settings-close" aria-label="Close AI settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="hint">Sapna Studio’s local story engine is always on and works offline. If you like, paste your own API key from Google Gemini or Anthropic and AI can rewrite the story — in English, Hindi or Kannada. <strong>It is never required.</strong></p>
+      <div class="privacy-box">
+        <h3>How your key is handled</h3>
+        <ul>
+          <li>Your key is saved only in this browser’s local storage on this device.</li>
+          <li>It is never sent to Sapna Studio (there is no server) and never included in exports.</li>
+          <li>With AI mode on, your dream text and a short analysis go straight from your browser to the provider you pick — that is the only network call the app makes.</li>
+          <li>On a shared device, anyone using this browser profile could read the key. Leave AI mode off there.</li>
+          <li>If the request fails or times out, Sapna Studio falls back to the local story automatically.</li>
+        </ul>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ai-provider">Story writer</label>
+          <select id="ai-provider" name="provider">
+            <option value="local">Local engine only (offline, no key)</option>
+            <option value="gemini">Google Gemini (bring your own key)</option>
+            <option value="anthropic">Anthropic Claude (bring your own key)</option>
+          </select>
+        </div>
+        <div class="field" id="ai-language-field">
+          <label for="ai-language">AI story language</label>
+          <select id="ai-language" name="language">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          </select>
+        </div>
+        <div class="field field-wide" id="ai-key-field" hidden>
+          <label for="ai-key">API key</label>
+          <div class="key-row">
+            <input id="ai-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" aria-describedby="ai-key-help">
+            <button type="button" id="toggle-key" class="btn ghost small" aria-pressed="false">Show</button>
+          </div>
+          <p id="ai-key-help" class="hint">Stored only in this browser. <span id="key-state"></span></p>
+        </div>
+        <div class="field field-wide" id="ai-model-field" hidden>
+          <label for="ai-model">Model <span class="optional">(optional)</span></label>
+          <input id="ai-model" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="gemini-2.5-flash" aria-describedby="ai-model-help">
+          <p id="ai-model-help" class="hint">Leave blank to use the provider default. Model names change over time — enter one your key can access.</p>
+        </div>
+      </div>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="submit" id="settings-save" class="btn primary">Save settings</button>
+        <button type="button" id="settings-remove" class="btn ghost">Turn off AI &amp; remove key</button>
+        <button type="button" id="settings-cancel" class="btn ghost">Cancel</button>
+      </div>
+      <p class="hint">Tip: use a restricted API key and check your provider’s pricing before enabling AI mode.</p>
+    </form>
+  </dialog>
+
+  <!-- ============================== CONFIRM DIALOG ============================== -->
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+    <div class="dialog-body">
+      <h2 id="confirm-title">Delete this dream?</h2>
+      <p id="confirm-copy" class="hint">This cannot be undone.</p>
+      <div class="dialog-actions">
+        <button type="button" id="confirm-cancel" class="btn ghost">Cancel</button>
+        <button type="button" id="confirm-ok" class="btn danger">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============================== POSTER DIALOG ============================== -->
+  <dialog id="poster-dialog" class="dialog poster-dialog" aria-labelledby="poster-dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Dream poster</p>
+          <h2 id="poster-dialog-title">Poster</h2>
+        </div>
+        <button type="button" class="icon-btn" id="poster-close" aria-label="Close poster">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="poster-frame poster-frame-dialog">
+        <canvas id="poster-dialog-canvas" width="1080" height="1350" role="img" aria-label="Dream poster"></canvas>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="poster-dialog-download" class="btn primary">Download PNG</button>
+        <button type="button" id="poster-dialog-share" class="btn secondary" hidden>Share</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Sapna Studio needs JavaScript to weave your dreams. Please enable it and reload — nothing is sent to a server.</div>
+  </noscript>
+</body>
+</html>
