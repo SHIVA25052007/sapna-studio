@@ -12,6 +12,16 @@ Built for **Hackathon 2026 by Intern & Hackathon (AI + Web)**.
 
 ---
 
+## Demo video
+
+[![Play the Sapna Studio demo video (1:47)](docs/video-cover.png)](https://shiva25052007.github.io/sapna-studio/docs/sapna-studio-demo.mp4)
+
+**1 min 47 s · 1440×810 · captioned, with ambient music.** The full walkthrough: catch a dream (or try an example) → deterministic analysis → three-act story → 1080 × 1350 poster → save three dreams → insights unlock with a mood chart → journal → optional AI settings.
+
+Stream it: <https://shiva25052007.github.io/sapna-studio/docs/sapna-studio-demo.mp4> · the 15 MB file lives in [`docs/sapna-studio-demo.mp4`](docs/sapna-studio-demo.mp4) and is attached to the [v1.0.0 release](https://github.com/SHIVA25052007/sapna-studio/releases/tag/v1.0.0).
+
+---
+
 ## The problem
 
 Most of us forget our dreams within minutes of waking. The ones we do remember arrive as fragments — a river, a face, a feeling of falling — and writing them into a notes app rarely helps us see what keeps returning.
@@ -143,7 +153,7 @@ favicon.svg, icons/     App icons (192, 512, maskable 512)
 scripts/serve.js        Tiny zero-dependency static server for `npm start`
 scripts/make-icons.ps1  PowerShell script that generated the PNG icons
 tests/                  node:test suites (68 tests)
-docs/                   Screenshots used in this README
+docs/                   Screenshots, video cover and demo video (sapna-studio-demo.mp4)
 .github/workflows/ci.yml  CI on Node 18, 20 and 22
 ```
 
