@@ -1,0 +1,15 @@
+{
+  "name": "sapna-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sapna Studio — a private, offline-first dream journal that turns your dreams into a 3-act story, a shareable poster and pattern insights.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.js"
+  }
+}
